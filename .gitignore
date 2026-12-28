@@ -1,0 +1,6 @@
+# Caches of the Docker builds (HOME of the build containers).
+.docker-home/
+out/
+# The downloaded core (make libs).
+libs/
+.simplex-libs-*
