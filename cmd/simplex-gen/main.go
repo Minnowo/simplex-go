@@ -5,8 +5,9 @@
 // simplex-json-schema's docs/format.md.
 //
 // Usage: simplex-gen -schema FILE -out DIR
-// Writes DIR/types_gen.go, DIR/responses_gen.go, DIR/events_gen.go and
-// DIR/commands_gen.go, gofmt-formatted. Exits 1 if the schema holds
+// Writes DIR/types_gen.go, DIR/responses_gen.go, DIR/events_gen.go,
+// DIR/commands_gen.go and the test data DIR/commands_all_gen_test.go,
+// gofmt-formatted. Exits 1 if the schema holds
 // something it cannot express in Go (the message names it), 2 on bad
 // usage or I/O errors.
 package main

@@ -99,8 +99,9 @@ in `.docker-home/`.
 1. Clone with the submodule:
    `git clone --recurse-submodules https://github.com/Minnowo/simplex-go.git`
 2. `make check`: ASCII check, gofmt, generated code up to date, lint,
-   build, and the tests (unit tests and tests against the real core;
-   offline).
+   build, and the tests (offline). Against the real core, every one of
+   the 75 commands is written from generated example values and must
+   pass the core's own command parser.
 3. `make test-live`: two cores in one process connect through SimpleX's
    preset servers and exchange a message (needs internet).
 4. `make generate` after changing the generator or moving the schema

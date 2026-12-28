@@ -224,7 +224,9 @@ simplex-json-schema document of one core version. README.md has usage.
 
 ```
 api/                    the API: *_gen.go generated (never edit them),
-                        union.go (JSON helpers), command.go (Command)
+                        union.go (JSON helpers), command.go (Command);
+                        commands_all_gen_test.go is generated test data
+                        (every command with example values)
 core/                   cgo: start the core, open the database, send
                         command text, receive events, close (raw JSON)
 client/                 typed API over core: Send, Events, Close

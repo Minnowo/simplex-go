@@ -21,6 +21,7 @@ type outFile struct {
 // genFile collects one file's body and the imports it needs.
 type genFile struct {
 	name    string
+	pkg     string
 	imports map[string]bool
 	body    bytes.Buffer
 }
@@ -77,6 +78,13 @@ func generate(doc *document) ([]outFile, error) {
 	}
 	files = append(files, commands)
 
+	examples := g.newFile("commands_all_gen_test.go")
+	examples.pkg = "api_test"
+	if err := g.exampleFile(); err != nil {
+		return nil, err
+	}
+	files = append(files, examples)
+
 	var out []outFile
 	for _, f := range files {
 		src, err := render(doc.version, f)
@@ -89,14 +97,14 @@ func generate(doc *document) ([]outFile, error) {
 }
 
 func (g *gen) newFile(name string) *genFile {
-	g.file = &genFile{name: name, imports: map[string]bool{}}
+	g.file = &genFile{name: name, pkg: "api", imports: map[string]bool{}}
 	return g.file
 }
 
 func render(version string, f *genFile) ([]byte, error) {
 	var src bytes.Buffer
 	fmt.Fprintf(&src, header, version)
-	src.WriteString("package api\n\n")
+	fmt.Fprintf(&src, "package %s\n\n", f.pkg)
 	if len(f.imports) > 0 {
 		var pkgs []string
 		for p := range f.imports {

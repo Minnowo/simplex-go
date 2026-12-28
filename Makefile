@@ -56,13 +56,13 @@ generate-check:
 	rm -rf .docker-home/gen
 	mkdir -p .docker-home/gen
 	$(GO_PURE) run ./cmd/simplex-gen -schema $(SCHEMA) -out .docker-home/gen
-	for f in .docker-home/gen/*_gen.go; do \
+	for f in .docker-home/gen/*_gen*.go; do \
 		if ! cmp -s "$$f" "api/$$(basename $$f)"; then \
 			echo "api/$$(basename $$f) is out of date: run make generate and commit it" >&2; \
 			exit 1; \
 		fi; \
 	done
-	for f in api/*_gen.go; do \
+	for f in api/*_gen*.go; do \
 		if [ ! -f ".docker-home/gen/$$(basename $$f)" ]; then \
 			echo "$$f is not written by the generator: remove it" >&2; \
 			exit 1; \
