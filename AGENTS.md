@@ -254,7 +254,7 @@ build:     make build       (build and vet)
 test:      make test        (unit tests and tests against the real core)
 live:      make test-live   (two cores over the network; needs internet)
 lint:      make lint
-all:       make check       (everything offline)
+all:       make check       (everything offline, incl. README example = client/example_test.go)
 shell:     make shell
 ```
 

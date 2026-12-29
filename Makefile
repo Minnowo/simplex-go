@@ -33,7 +33,7 @@ CGO_LDFLAGS = -L/work/libs -lsimplex /work/libs/$(RTS_LIB) -Wl,-rpath,/work/libs
 GO_PURE = $(DOCKER_RUN) $(GO_ENV) -e CGO_ENABLED=0 $(GO_IMAGE) go
 GO = $(DOCKER_RUN) $(GO_ENV) -e CGO_ENABLED=1 -e CGO_LDFLAGS="$(CGO_LDFLAGS)" $(GO_IMAGE) go
 
-.PHONY: download-tools libs generate generate-check build test test-live lint fmt-check ascii check shell clean-cache clean-libs
+.PHONY: download-tools libs generate generate-check readme-check build test test-live lint fmt-check ascii check shell clean-cache clean-libs
 
 # Pull the prebuilt images.
 download-tools:
@@ -97,8 +97,12 @@ fmt-check:
 ascii:
 	$(DOCKER_RUN) $(TOOLS_IMAGE) sh scripts/ascii_check.sh
 
+# Fail if the README's example is not client/example_test.go's Example.
+readme-check:
+	$(DOCKER_RUN) $(TOOLS_IMAGE) bash -c 'if ! diff <(sed -n "/^func Example() {/,/^}/p" client/example_test.go) <(sed -n "/^func Example() {/,/^}/p" README.md) > /dev/null; then echo "README.md example differs from client/example_test.go" >&2; exit 1; fi; echo "readme: example up to date"'
+
 # Everything that runs offline.
-check: ascii fmt-check generate-check lint build test
+check: ascii fmt-check generate-check readme-check lint build test
 
 # Interactive shell with Go and the core libraries.
 shell: libs
