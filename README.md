@@ -101,6 +101,14 @@ func Example() {
    the JSON.
 3. `client.SendText` runs a command given as text, for commands the API
    does not list.
+4. `api.NewCommand("APIGetChats")` returns a new, empty command struct
+   by its schema name, so a server can decode a command's parameters
+   from JSON and `Send` it. Plain `json.Unmarshal` ignores unknown and
+   misspelled fields; a `json.Decoder` with `DisallowUnknownFields`
+   rejects them.
+5. `api.Schema` holds the schema document this version was generated
+   from, so other generators (for example of TypeScript types) use the
+   exact same API version.
 
 ## Using it in your program
 
@@ -138,15 +146,16 @@ in `.docker-home/`.
 3. `make test-live`: two cores in one process connect through SimpleX's
    preset servers and exchange a message (needs internet).
 4. `make generate` after changing the generator or moving the schema
-   submodule; commit the regenerated `api/*_gen.go`.
+   submodule; commit the regenerated `api/*_gen.go` and
+   `api/schema_gen.json`.
 
 ## How it fits together
 
 | Package             | What it does                                                    |
 |---------------------|-----------------------------------------------------------------|
 | `api`               | generated types, unions and commands (`CmdString` writes the    |
-|                     | command text the core parses)                                   |
+|                     | command text the core parses), `NewCommand`, `Schema`           |
 | `core`              | cgo: open the database, send command text, receive events       |
 | `client`            | typed `Send`, `Events`, `Close` over `core`                     |
-| `cmd/simplex-gen`   | the generator (schema -> `api/*_gen.go`)                        |
+| `cmd/simplex-gen`   | the generator (schema -> `api/*_gen.go`, `api/schema_gen.json`) |
 | `cmd/simplex-libs`  | downloads the pinned core libraries                             |

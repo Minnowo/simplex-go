@@ -24,6 +24,7 @@ type object struct {
 // document is the parts of the schema the generator uses.
 type document struct {
 	version  string
+	raw      []byte // the file as read, embedded as api.Schema
 	commands []node
 	defs     map[string]node
 	defNames []string // sorted, so output is stable
@@ -47,7 +48,7 @@ func loadSchema(path string) (*document, error) {
 	if root.str("$schema") != "https://json-schema.org/draft/2020-12/schema" {
 		return nil, fmt.Errorf("%s: not a JSON Schema 2020-12 document", path)
 	}
-	doc := &document{version: root.str("x-simplex-chat-version"), defs: map[string]node{}}
+	doc := &document{version: root.str("x-simplex-chat-version"), raw: data, defs: map[string]node{}}
 	if doc.version == "" {
 		return nil, fmt.Errorf("%s: no x-simplex-chat-version", path)
 	}

@@ -6,8 +6,9 @@
 //
 // Usage: simplex-gen -schema FILE -out DIR
 // Writes DIR/types_gen.go, DIR/responses_gen.go, DIR/events_gen.go,
-// DIR/commands_gen.go and the test data DIR/commands_all_gen_test.go,
-// gofmt-formatted. Exits 1 if the schema holds
+// DIR/commands_gen.go (with NewCommand) and the test data
+// DIR/commands_all_gen_test.go, gofmt-formatted, and copies the schema to
+// DIR/schema_gen.json (embedded as api.Schema). Exits 1 if the schema holds
 // something it cannot express in Go (the message names it), 2 on bad
 // usage or I/O errors.
 package main

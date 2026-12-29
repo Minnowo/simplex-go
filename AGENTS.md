@@ -224,13 +224,15 @@ simplex-json-schema document of one core version. README.md has usage.
 
 ```
 api/                    the API: *_gen.go generated (never edit them),
-                        union.go (JSON helpers), command.go (Command);
+                        union.go (JSON helpers), command.go (Command),
+                        schema.go (embeds schema_gen.json, a generated
+                        copy of the schema, as Schema);
                         commands_all_gen_test.go is generated test data
                         (every command with example values)
 core/                   cgo: start the core, open the database, send
                         command text, receive events, close (raw JSON)
 client/                 typed API over core: Send, Events, Close
-cmd/simplex-gen/        the generator: schema -> api/*_gen.go
+cmd/simplex-gen/        the generator: schema -> api/*_gen.go, api/schema_gen.json
 cmd/simplex-libs/       downloads the pinned core libraries, checks sha256
 third_party/simplex-json-schema/  git submodule: the schema, pinned
 scripts/ascii_check.sh  rule 1 for our files
@@ -249,7 +251,7 @@ libs/                   the downloaded core (gitignored, make libs)
 
 ```
 libs:      make libs        (download the core into libs/)
-generate:  make generate    (api/*_gen.go from the schema)
+generate:  make generate    (api/*_gen.go, api/schema_gen.json from the schema)
 build:     make build       (build and vet)
 test:      make test        (unit tests and tests against the real core)
 live:      make test-live   (two cores over the network; needs internet)

@@ -3,14 +3,14 @@
 # path:line:text. Exits 0 if there is none, 1 if there is any, and 2 if
 # grep fails on a file (for example a grep without -P support).
 # .git, third_party/, libs/, .docker-home (build caches) and out/ are
-# skipped, and so are the generated api/*_gen.go: they carry upstream's
-# descriptions as they are.
+# skipped, and so are the generated api/*_gen.go and api/schema_gen.json:
+# they carry upstream's descriptions as they are.
 set -eu
 
 list=$(mktemp)
 trap 'rm -f "$list"' EXIT
 find . \( -path ./.git -o -path ./third_party -o -path ./libs -o -path ./.docker-home -o -path ./out \) -prune \
-    -o -type f ! -name '*_gen.go' -print > "$list"
+    -o -type f ! -name '*_gen.go' ! -name '*_gen.json' -print > "$list"
 
 found=0
 while IFS= read -r f; do

@@ -1825,3 +1825,163 @@ func (c VerifyRemoteCtrlSession) CmdString() (string, error) {
 	b.WriteString(c.SessionCode)
 	return b.String(), nil
 }
+
+// NewCommand returns a pointer to a new zero value of the command
+// struct named name (the command's name in the schema, for example
+// "APIGetChats"), ready for json.Unmarshal of its parameters, and true;
+// or nil and false if the schema has no command of that name.
+func NewCommand(name string) (Command, bool) {
+	switch name {
+	case "APICreateMyAddress":
+		return &APICreateMyAddress{}, true
+	case "APIDeleteMyAddress":
+		return &APIDeleteMyAddress{}, true
+	case "APIShowMyAddress":
+		return &APIShowMyAddress{}, true
+	case "APISetProfileAddress":
+		return &APISetProfileAddress{}, true
+	case "APISetUserDomain":
+		return &APISetUserDomain{}, true
+	case "APISetAddressSettings":
+		return &APISetAddressSettings{}, true
+	case "APISendMessages":
+		return &APISendMessages{}, true
+	case "APIUpdateChatItem":
+		return &APIUpdateChatItem{}, true
+	case "APIDeleteChatItem":
+		return &APIDeleteChatItem{}, true
+	case "APIDeleteMemberChatItem":
+		return &APIDeleteMemberChatItem{}, true
+	case "APIChatItemReaction":
+		return &APIChatItemReaction{}, true
+	case "APIShareMyAddress":
+		return &APIShareMyAddress{}, true
+	case "APIShareChatMsgContent":
+		return &APIShareChatMsgContent{}, true
+	case "ReceiveFile":
+		return &ReceiveFile{}, true
+	case "CancelFile":
+		return &CancelFile{}, true
+	case "APIAddMember":
+		return &APIAddMember{}, true
+	case "APIAddMemberViaGroup":
+		return &APIAddMemberViaGroup{}, true
+	case "APIJoinGroup":
+		return &APIJoinGroup{}, true
+	case "APIAcceptMember":
+		return &APIAcceptMember{}, true
+	case "APIMembersRole":
+		return &APIMembersRole{}, true
+	case "APIBlockMembersForAll":
+		return &APIBlockMembersForAll{}, true
+	case "APIRemoveMembers":
+		return &APIRemoveMembers{}, true
+	case "APILeaveGroup":
+		return &APILeaveGroup{}, true
+	case "APIListMembers":
+		return &APIListMembers{}, true
+	case "APICreateMemberContact":
+		return &APICreateMemberContact{}, true
+	case "APISendMemberContactInvitation":
+		return &APISendMemberContactInvitation{}, true
+	case "APINewGroup":
+		return &APINewGroup{}, true
+	case "APINewPublicGroup":
+		return &APINewPublicGroup{}, true
+	case "APIGetGroupRelays":
+		return &APIGetGroupRelays{}, true
+	case "APIAddGroupRelays":
+		return &APIAddGroupRelays{}, true
+	case "APIAllowRelayGroup":
+		return &APIAllowRelayGroup{}, true
+	case "APIUpdateGroupProfile":
+		return &APIUpdateGroupProfile{}, true
+	case "APIVerifyGroupDomain":
+		return &APIVerifyGroupDomain{}, true
+	case "APICreateGroupLink":
+		return &APICreateGroupLink{}, true
+	case "APIGroupLinkMemberRole":
+		return &APIGroupLinkMemberRole{}, true
+	case "APIDeleteGroupLink":
+		return &APIDeleteGroupLink{}, true
+	case "APIGetGroupLink":
+		return &APIGetGroupLink{}, true
+	case "APIAddContact":
+		return &APIAddContact{}, true
+	case "APIConnectPlan":
+		return &APIConnectPlan{}, true
+	case "APIConnect":
+		return &APIConnect{}, true
+	case "Connect":
+		return &Connect{}, true
+	case "APIPrepareContact":
+		return &APIPrepareContact{}, true
+	case "APIPrepareGroup":
+		return &APIPrepareGroup{}, true
+	case "APIConnectPreparedContact":
+		return &APIConnectPreparedContact{}, true
+	case "APIConnectPreparedGroup":
+		return &APIConnectPreparedGroup{}, true
+	case "APIConnectContactViaAddress":
+		return &APIConnectContactViaAddress{}, true
+	case "APIAcceptContact":
+		return &APIAcceptContact{}, true
+	case "APIRejectContact":
+		return &APIRejectContact{}, true
+	case "APIListContacts":
+		return &APIListContacts{}, true
+	case "APIListGroups":
+		return &APIListGroups{}, true
+	case "APIGetChats":
+		return &APIGetChats{}, true
+	case "APIGetChat":
+		return &APIGetChat{}, true
+	case "APIChatItemsRead":
+		return &APIChatItemsRead{}, true
+	case "APIContactInfo":
+		return &APIContactInfo{}, true
+	case "APIGetChatItemInfo":
+		return &APIGetChatItemInfo{}, true
+	case "APIDeleteChat":
+		return &APIDeleteChat{}, true
+	case "APISetGroupCustomData":
+		return &APISetGroupCustomData{}, true
+	case "APISetContactCustomData":
+		return &APISetContactCustomData{}, true
+	case "APISetUserAutoAcceptMemberContacts":
+		return &APISetUserAutoAcceptMemberContacts{}, true
+	case "APISetUserAutoAcceptGroupInvitations":
+		return &APISetUserAutoAcceptGroupInvitations{}, true
+	case "ShowActiveUser":
+		return &ShowActiveUser{}, true
+	case "CreateActiveUser":
+		return &CreateActiveUser{}, true
+	case "ListUsers":
+		return &ListUsers{}, true
+	case "APISetActiveUser":
+		return &APISetActiveUser{}, true
+	case "APIDeleteUser":
+		return &APIDeleteUser{}, true
+	case "APIUpdateProfile":
+		return &APIUpdateProfile{}, true
+	case "APISetContactPrefs":
+		return &APISetContactPrefs{}, true
+	case "APISendServiceResponse":
+		return &APISendServiceResponse{}, true
+	case "StartChat":
+		return &StartChat{}, true
+	case "APIStopChat":
+		return &APIStopChat{}, true
+	case "APIGetNetworkConfig":
+		return &APIGetNetworkConfig{}, true
+	case "APISetNetworkConfig":
+		return &APISetNetworkConfig{}, true
+	case "APIGetUserServers":
+		return &APIGetUserServers{}, true
+	case "ConnectRemoteCtrl":
+		return &ConnectRemoteCtrl{}, true
+	case "VerifyRemoteCtrlSession":
+		return &VerifyRemoteCtrlSession{}, true
+	}
+	return nil, false
+}

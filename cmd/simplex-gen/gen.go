@@ -41,7 +41,8 @@ type gen struct {
 }
 
 // generate writes all files. Definitions go to types_gen.go, except the
-// two big unions, which get a file each.
+// two big unions, which get a file each; commands and NewCommand go to
+// commands_gen.go; the schema itself is copied to schema_gen.json.
 func generate(doc *document) ([]outFile, error) {
 	g := &gen{doc: doc, names: newNames()}
 	if err := g.claimNames(); err != nil {
@@ -76,6 +77,7 @@ func generate(doc *document) ([]outFile, error) {
 			return nil, fmt.Errorf("command %s: %w", cmd.str("name"), err)
 		}
 	}
+	g.emitNewCommand()
 	files = append(files, commands)
 
 	examples := g.newFile("commands_all_gen_test.go")
@@ -93,6 +95,8 @@ func generate(doc *document) ([]outFile, error) {
 		}
 		out = append(out, outFile{name: f.name, content: src})
 	}
+	// The schema itself, copied byte for byte, for api.Schema (schema.go).
+	out = append(out, outFile{name: "schema_gen.json", content: doc.raw})
 	return out, nil
 }
 
@@ -128,7 +132,12 @@ func render(version string, f *genFile) ([]byte, error) {
 // claimNames reserves every package-level name up front, so clashes are
 // reported before any code is written.
 func (g *gen) claimNames() error {
-	claims := [][2]string{{"CoreVersion", "the version constant"}, {"Command", "the Command interface"}}
+	claims := [][2]string{
+		{"CoreVersion", "the version constant"},
+		{"Command", "the Command interface"},
+		{"NewCommand", "the command lookup"},
+		{"Schema", "the embedded schema"},
+	}
 	for _, name := range g.doc.defNames {
 		def := g.doc.defs[name]
 		goName := ident(name)
@@ -366,6 +375,21 @@ func (g *gen) emitCommand(cmd node) error {
 		return fmt.Errorf("no syntax")
 	}
 	return g.emitCmdString(goName, "c", syntax, recordScope("c", params))
+}
+
+// emitNewCommand writes NewCommand: the schema's command name to a new
+// zero value of its struct. claimNames already rejected duplicate names.
+func (g *gen) emitNewCommand() {
+	g.file.p("// NewCommand returns a pointer to a new zero value of the command\n")
+	g.file.p("// struct named name (the command's name in the schema, for example\n")
+	g.file.p("// \"APIGetChats\"), ready for json.Unmarshal of its parameters, and true;\n")
+	g.file.p("// or nil and false if the schema has no command of that name.\n")
+	g.file.p("func NewCommand(name string) (Command, bool) {\n\tswitch name {\n")
+	for _, cmd := range g.doc.commands {
+		name := cmd.str("name")
+		g.file.p("\tcase %q:\n\t\treturn &%s{}, true\n", name, ident(name))
+	}
+	g.file.p("\t}\n\treturn nil, false\n}\n\n")
 }
 
 // emitCmdString writes a CmdString method for a record, enum or command.
